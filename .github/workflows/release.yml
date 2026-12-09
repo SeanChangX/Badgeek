@@ -1,0 +1,46 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the versionCode is the commit count, which a shallow clone reports as 1.
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BADGEEK_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "BADGEEK_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          BADGEEK_KEYSTORE_PASSWORD: ${{ secrets.BADGEEK_KEYSTORE_PASSWORD }}
+          BADGEEK_KEY_ALIAS: ${{ secrets.BADGEEK_KEY_ALIAS }}
+          BADGEEK_KEY_PASSWORD: ${{ secrets.BADGEEK_KEY_PASSWORD }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          CODE=$(git rev-list --count HEAD)
+          ./gradlew --no-configuration-cache :protocol:test :app:testDebugUnitTest :app:assembleRelease \
+            -PversionName="$VERSION" -PversionCode="$CODE"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/badgeek_${VERSION}_android_universal.apk"
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: dist/*
+          generate_release_notes: true

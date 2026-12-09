@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. English or Chinese are both fine.
+        If connecting or sending failed, the diagnostics log helps most: **Settings › Diagnostics › Share**.
+        The log contains no personal data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Badgeek version
+      description: Settings › About
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "Samsung Galaxy S25+, Android 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Connecting to the badge
+        - Sending (photo, GIF/video, slideshow or text)
+        - Editor (framing, trim, filters, stickers)
+        - Scrolling text
+        - Recent, backup or settings
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostics log
+      description: Paste the shared log here, or attach it as a file.
+      render: text

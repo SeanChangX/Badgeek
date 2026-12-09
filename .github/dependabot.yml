@@ -1,0 +1,37 @@
+version: 2
+
+updates:
+  # Action SHA bumps. Dependabot rewrites the pinned SHA and keeps the version
+  # comment in sync. These PRs are reviewed and merged by hand: the release
+  # workflow runs with the signing key.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  # Gradle plugins, AndroidX/Compose libraries (version catalog) and the wrapper.
+  # Minor and patch updates arrive as one grouped PR; major updates one by one.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build"
+    labels:
+      - "dependencies"
+      - "gradle"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
