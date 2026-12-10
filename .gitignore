@@ -13,3 +13,6 @@ local.properties
 *.jks
 *.keystore
 keystore.properties
+
+# Vendor material used only for local research (never commit)
+/reference/
