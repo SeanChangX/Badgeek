@@ -35,7 +35,7 @@ Badgeek 離線就能使用，不需要帳號，也不會連到吧唧廠商的雲
 2. 下載 `badgeek_<版本>_android_universal.apk` 並開啟。如果 Android 詢問，允許從瀏覽器安裝 App。
 3. 打開 Badgeek，開啟吧唧，點「連接吧唧」。
 
-哪一步不確定，可以請你的 AI 助理一步一步帶你做。
+Release 也附有 `SHA256SUMS`，可以用來核對下載的檔案（`sha256sum -c SHA256SUMS`）。
 
 ## 從原始碼建置
 

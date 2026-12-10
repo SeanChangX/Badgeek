@@ -35,7 +35,7 @@ Badgeek works offline, needs no account, and has nothing to do with the badge ma
 2. Download `badgeek_<version>_android_universal.apk` and open it. If Android asks, allow installing apps from your browser.
 3. Open Badgeek, turn on your badge, and tap **Connect badge**.
 
-Not sure about a step? Ask your AI assistant to walk you through it.
+The release also has `SHA256SUMS` to check the download against (`sha256sum -c SHA256SUMS`).
 
 ## Build from source
 
