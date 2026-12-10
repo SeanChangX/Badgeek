@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Release signing: keystore.properties at the repo root (git-ignored) or BADGEEK_* environment
+// variables (CI). Without either, release builds fall back to the debug key so anyone can build.
+val signingProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use(::load)
+}
+fun signingValue(key: String, env: String): String? = signingProps.getProperty(key) ?: System.getenv(env)
 
 android {
     namespace = "io.github.seanchangx.badgeek"
@@ -17,16 +27,14 @@ android {
         versionName = providers.gradleProperty("versionName").orNull ?: "0.1.0"
     }
 
-    // Release builds are signed with the key named by these variables (set as CI secrets).
-    // Without them a release build falls back to the debug key so it still installs locally.
-    val releaseKeystore = providers.environmentVariable("BADGEEK_KEYSTORE").orNull
+    val releaseKeystore = signingValue("storeFile", "BADGEEK_KEYSTORE")
     signingConfigs {
         create("release") {
             if (releaseKeystore != null) {
-                storeFile = file(releaseKeystore)
-                storePassword = providers.environmentVariable("BADGEEK_KEYSTORE_PASSWORD").get()
-                keyAlias = providers.environmentVariable("BADGEEK_KEY_ALIAS").get()
-                keyPassword = providers.environmentVariable("BADGEEK_KEY_PASSWORD").get()
+                storeFile = rootProject.file(releaseKeystore)
+                storePassword = signingValue("storePassword", "BADGEEK_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "BADGEEK_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "BADGEEK_KEY_PASSWORD")
             }
         }
     }

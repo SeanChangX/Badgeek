@@ -46,8 +46,17 @@ Requirements: JDK 21 and the Android SDK (platform 37.2).
 ./gradlew :app:assembleRelease                    # app/build/outputs/apk/release/
 ```
 
-Release signing reads `BADGEEK_KEYSTORE`, `BADGEEK_KEYSTORE_PASSWORD`, `BADGEEK_KEY_ALIAS` and
+**Release builds** read signing details from a git-ignored `keystore.properties` in the repo
+root, or from `BADGEEK_KEYSTORE`, `BADGEEK_KEYSTORE_PASSWORD`, `BADGEEK_KEY_ALIAS` and
 `BADGEEK_KEY_PASSWORD`. Without them, a release build is signed with the debug key.
+
+```properties
+storeFile=../signing/badgeek-release.jks
+storePassword=…
+keyAlias=badgeek
+keyPassword=…
+```
+
 Pushing a `v*` tag runs the release workflow, which needs the same values as repository secrets
 (the keystore as `BADGEEK_KEYSTORE_BASE64`).
 

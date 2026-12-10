@@ -46,8 +46,17 @@ Badgeek 离线就能使用，不需要账号，也不会连到吧唧厂商的云
 ./gradlew :app:assembleRelease                    # 输出在 app/build/outputs/apk/release/
 ```
 
-正式签名会读取 `BADGEEK_KEYSTORE`、`BADGEEK_KEYSTORE_PASSWORD`、`BADGEEK_KEY_ALIAS` 和
-`BADGEEK_KEY_PASSWORD`；没有设置时，release 版会用 debug 密钥签名。
+**正式版构建**会从仓库根目录的 `keystore.properties`（已被 git 忽略）读取签名配置，或读取
+`BADGEEK_KEYSTORE`、`BADGEEK_KEYSTORE_PASSWORD`、`BADGEEK_KEY_ALIAS` 和 `BADGEEK_KEY_PASSWORD`；
+两者都没有时，release 版会用 debug 密钥签名。
+
+```properties
+storeFile=../signing/badgeek-release.jks
+storePassword=…
+keyAlias=badgeek
+keyPassword=…
+```
+
 推送 `v*` 标签会触发 release 工作流，需要把同样的值设为 repository secrets
 （密钥库以 Base64 存为 `BADGEEK_KEYSTORE_BASE64`）。
 
